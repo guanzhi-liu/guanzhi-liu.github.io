@@ -1,39 +1,34 @@
-# Guanzhi Liu
+# Guanzhi Liu · 刘冠志
 
-[个人主页](https://guanzhi-liu.github.io/) · [发布记录](https://github.com/guanzhi-liu/guanzhi-liu.github.io/actions)
+[学术主页](https://guanzhi-liu.github.io/) · [论文目录](https://guanzhi-liu.github.io/publications/) · [发布记录](https://github.com/guanzhi-liu/guanzhi-liu.github.io/actions)
 
-这是一个中英文静态站点。首页根据浏览器语言选择中文或英文，手动切换后会保存偏好。网站基于 [PRISM](https://github.com/xyjoey/PRISM) 的配置、国际化与论文模块，重新设计了个人介绍、项目和动态区域。原项目的 MIT 许可保留在 [LICENSE](LICENSE)。
+基于 [PRISM](https://github.com/xyjoey/PRISM) 的配置、语言切换和 BibTeX 解析模块，采用 Next.js 静态导出。页面布局参考 [Haoyu Zheng 的学术主页](https://hitzhy.github.io/)。原项目的 MIT 许可见 [LICENSE](LICENSE)。
 
-## 更新内容
+## 编辑内容
 
-英文内容在 `content/`，中文在 `content_zh/`。如果中文目录中没有对应文件，会读取默认内容。可直接在 GitHub 网页上点击铅笔编辑并提交到 `main`。
+| 内容 | 英文与通用数据 | 中文 |
+| --- | --- | --- |
+| 姓名、学校、头像、研究方向、学术链接 | [config.toml](content/config.toml) | [中文配置](content_zh/config.toml) |
+| 个人简介 | [bio.md](content/bio.md) | [中文简介](content_zh/bio.md) |
+| 机器人实验、在投论文、在研工作、专利、荣誉 | [research.toml](content/research.toml) | [中文研究资料](content_zh/research.toml) |
+| 已发表论文 | [publications.bib](content/publications.bib) | 中英文共用 |
 
-| 需要修改的内容 | 文件 |
-| --- | --- |
-| 姓名、身份、单位、头像、联系方式 | [config.toml](content/config.toml) |
-| 中文资料覆盖项 | [中文配置](content_zh/config.toml) |
-| 简介 | [中文](content_zh/bio.md) / [英文](content/bio.md) |
-| 精选项目 | [中文](content_zh/projects.toml) / [英文](content/projects.toml) |
-| 近期动态（按文件顺序显示，月份用 YYYY-MM） | [中文](content_zh/news.toml) / [英文](content/news.toml) |
-| 学术论文（中英文共用） | [publications.bib](content/publications.bib) |
-
-- 在 `[author]` 下填写 `title` 和 `institution`。头像放入 `public/`，例如保存为 `public/photo.jpg`，再设置 `avatar = "/photo.jpg"`。留空时显示山景插图。
-- 在 `[social]` 下填写 `email`、`google_scholar` 和 `orcid` 即可显示相应链接。这里只填写希望公开的联系方式。
-- 复制项目文件中的 `[[items]]` 段即可添加项目。插图路径从 `public/` 下开始写，例如 `/town.svg`。
-- 从 Zotero 或 Google Scholar 导出 BibTeX，放入 `content/publications.bib`。有条目后会自动显示[论文导航](https://guanzhi-liu.github.io/publications/)，支持按标题、作者、年份与类型查找，查看摘要并复制引用。
+- 首页跟随浏览器语言，访客切换语言和主题后会记住偏好。
+- 论文目录读取 BibTeX 文件中的全部条目。添加 `selected = {true}` 后，该条目也会出现在首页。支持 DOI 跳转、BibTeX 复制、按作者或标题搜索、年份与类型筛选。
+- 在投稿件和研究计划单独存放在两个语言版本的 `research.toml`，待正式发表后再将书目信息加入 BibTeX 文件并同步移除原来的在研或在投条目。
+- 地空协同项目配图为 AI 生成的概念示意图。更换实拍图片时，将图片放到 `public/`，同步修改两个语言版本的 `robotics.image`、`alt`、`caption` 和项目阶段。
+- GitHub 仓库和网页均公开。提交前检查图片元数据，避免上传未公开稿件、通知书、证件或个人联系方式。
 
 ## 本地预览
 
-使用 Node.js 24 和 npm，在项目根目录运行以下命令。
+使用 Node.js 24 与 npm。在项目根目录执行以下命令，打开 [localhost:3000](http://localhost:3000)。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-打开 [localhost:3000](http://localhost:3000)。如果修改配置后没有即时更新，重启开发服务即可。
-
-## 检查与发布
+## 构建与发布
 
 ```sh
 npm run lint
@@ -41,4 +36,4 @@ npm run check
 npm run build
 ```
 
-构建会生成 `out/`。推送到 `main` 后，[GitHub Actions](.github/workflows/pages.yml) 会自动构建和发布，无需上传本地构建产物。山景 SVG 已随仓库提供，调整曲线算法后可执行 `node scripts/landscape.mjs` 重新生成。
+网站输出到 `out/`。推送至 `main` 后，[GitHub Actions](.github/workflows/pages.yml) 自动构建并部署到 GitHub Pages。

@@ -1,0 +1,40 @@
+[robotics]
+title = "四旋翼无人机与地面小车的预设时间协同控制"
+stage = "实验计划 · 2027 年上半年"
+image = "/air-ground.webp"
+caption = "AI 生成的项目示意图"
+alt = "一架四旋翼无人机与两辆地面小车的协同示意图"
+summary = "两辆小车在巡检站点之间行驶，四旋翼无人机在空中伴随观测。实验将检验三台机器人能否在指定时间前到达各自的目标位置。"
+details = "计划用动作捕捉系统记录无人机和小车的位置，比较速度受限时的到达时间和队形误差，并测量受到扰动后恢复队形所需的时间。"
+tags = ["PX4", "动作捕捉", "地空协同"]
+
+[review]
+title = "Fully Distributed Prescribed-Time Fault-Tolerant Synchronization of a Class of Networks"
+authors = "Guanzhi Liu, Kai Zhang, Bin Zhou"
+venue = "European Journal of Control (EJCON)"
+status = "在投"
+
+[[ongoing]]
+title = "通信链路失效下的预设时间动态平均一致性"
+note = "计划投稿 FASTA 2027 会议"
+
+[[ongoing]]
+title = "多智能体系统的完全分布式自适应预设时间容错领导跟随一致性"
+note = "研究执行器故障和外部扰动下的一致性问题"
+
+[[ongoing]]
+title = "输出依赖增量条件下的精确预设时间观测"
+note = "将周彬老师在 Automatica 上提出的观测器设计方法推广到更广泛的非线性系统"
+reference = "https://doi.org/10.1016/j.automatica.2025.112810"
+
+[patent]
+title = "一种催化裂化生产指标的动态约束多目标优化方法"
+applicant = "东北大学"
+number = "202411190104.3"
+date = "2024 年 12 月 20 日公布"
+status = "实质审查中"
+
+[award]
+title = "本科生国家奖学金"
+issuer = "中华人民共和国教育部"
+year = "2021–2022 学年"

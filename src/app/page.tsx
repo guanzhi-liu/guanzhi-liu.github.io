@@ -1,6 +1,7 @@
-import { readHome } from '@/lib/homepage';
+import { readHome, readPapers } from '@/lib/homepage';
 import Home from '@/components/Home';
 
 export default function Page() {
-  return <Home en={readHome('en')} zh={readHome('zh')} />;
+  const selected = readPapers().filter(entry => entry.selected);
+  return <Home en={readHome('en')} zh={readHome('zh')} selected={selected} />;
 }

@@ -1,2 +1,8 @@
 [site]
-description = "Guanzhi Liu 的个人主页，分享科研工具、模拟游戏与学术成果。"
+description = "刘冠志，哈尔滨工业大学控制科学与工程硕士研究生。研究方向包括预设时间控制、多智能体系统容错一致性及安全性。"
+
+[author]
+title = "硕士研究生"
+institution = "哈尔滨工业大学"
+department = "控制科学与工程"
+interests = ["预设时间控制", "容错一致性", "多智能体系统安全", "地空机器人协同"]

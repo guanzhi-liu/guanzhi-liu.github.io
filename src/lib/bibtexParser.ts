@@ -258,7 +258,7 @@ function detectResearchArea(title: string, keywords: string[]): ResearchArea {
     return 'transformer-architectures';
   }
 
-  return 'machine-learning';
+  return 'other';
 }
 
 function reconstructBibTeX(entry: { entryType: string; citationKey: string; entryTags: Record<string, string> }, excludeFields: string[] = []): string {

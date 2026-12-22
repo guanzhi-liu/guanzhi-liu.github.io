@@ -1,69 +1,123 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
-import { ArrowDown, ArrowUpRight, Github, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, BookOpen, ChevronDown, Github, Mail } from 'lucide-react';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 import type { HomeData } from '@/lib/homepage';
+import type { Publication } from '@/types/publication';
+import { PaperCard } from './publications/PaperCard';
 
-export default function Home(props: { en: HomeData; zh: HomeData }) {
-  const zh = useLocaleStore(s => s.locale === 'zh');
-  const { author, social, bio, projects, news } = zh ? props.zh : props.en;
-  const subtitle = [author.title, author.institution].filter(Boolean).join(' · ');
-
+function Profile({ data, zh }: { data: HomeData; zh: boolean }) {
+  const { author, social } = data;
   return (
-    <>
-      <section className="hero" id="about">
-        <div className="intro">
-          <h1>{author.name}<span>.</span></h1>
-          {subtitle && <p className="affiliation">{subtitle}</p>}
-          <div className="bio"><ReactMarkdown>{bio}</ReactMarkdown></div>
-          <div className="contacts">
-            {social.github && <a className="github" href={social.github} target="_blank" rel="noreferrer">
-              <Github size={18} />GitHub<ArrowUpRight size={15} />
-            </a>}
-            {social.email && <a href={'mailto:' + social.email}><Mail size={17} />{zh ? '邮件' : 'Email'}</a>}
-            {social.google_scholar && <a href={social.google_scholar}>Google Scholar<ArrowUpRight size={16}/></a>}
-            {social.orcid && <a href={social.orcid}>ORCID<ArrowUpRight size={16}/></a>}
-            <a href="#projects">{zh ? '浏览项目' : 'View projects'}<ArrowDown size={16}/></a>
+    <aside className="profile">
+      <Image className="portrait" src={author.avatar} width={900} height={1260}
+        alt={zh ? author.name_zh : author.name} priority />
+      <h1>{zh ? author.name_zh : author.name}{!zh && <span lang="zh">{author.name_zh}</span>}</h1>
+      <p className="profile-role">{author.title}</p>
+      <p>{author.department}</p>
+      <p>{author.institution}</p>
+      <div className="contact">
+        {social.email && <a href={'mailto:' + social.email} aria-label="Email"><Mail size={19}/></a>}
+        {social.github && <a href={social.github} aria-label="GitHub" title="GitHub"><Github size={19}/></a>}
+        {social.orcid && <a href={social.orcid} aria-label="ORCID" title="ORCID"><span className="orcid">iD</span></a>}
+        {social.google_scholar && <a href={social.google_scholar} aria-label="Google Scholar"><BookOpen size={19}/></a>}
+      </div>
+      <section className="interests">
+        <h2>{zh ? '研究方向' : 'Research Interests'}</h2>
+        <ul>{author.interests.map(item => <li key={item}>{item}</li>)}</ul>
+      </section>
+    </aside>
+  );
+}
+
+function Robotics({ project, zh }: { project: HomeData['robotics']; zh: boolean }) {
+  return (
+    <section id="research">
+      <h2>{zh ? '机器人与协同控制' : 'Featured Research & Robotics'}</h2>
+      <article className="experiment">
+        <figure>
+          <Image src={project.image} width={1774} height={887} alt={project.alt} priority />
+          <figcaption>{project.caption}</figcaption>
+        </figure>
+        <div className="experiment-text">
+          <h3>{project.title}</h3>
+          <p className="stage">{project.stage}</p>
+          <p>{project.summary}</p>
+          <ul className="tags">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+          <details className="plan">
+            <summary>{zh ? '实验方案' : 'Experiment plan'} <ChevronDown size={15} /></summary>
+            <p>{project.details}</p>
+          </details>
+        </div>
+      </article>
+    </section>
+  );
+}
+
+export default function Home(props: { en: HomeData; zh: HomeData; selected: Publication[] }) {
+  const zh = useLocaleStore(s => s.locale === 'zh');
+  const data = zh ? props.zh : props.en;
+  const { bio, robotics, review, ongoing, patent, award } = data;
+  return (
+    <div className="columns" id="about">
+      <Profile data={data} zh={zh} />
+      <div className="content">
+        <section className="bio">
+          <h2>{zh ? '个人简介' : 'About'}</h2>
+          <ReactMarkdown>{bio}</ReactMarkdown>
+        </section>
+        <Robotics project={robotics} zh={zh} />
+        <section id="publications">
+          <div className="title-line">
+            <h2>{zh ? '已发表论文' : 'Selected Publications'}</h2>
+            <Link href="/publications/">{zh ? '全部论文' : 'View all'} <ArrowRight size={15} /></Link>
           </div>
-        </div>
-        <div className={author.avatar ? 'portrait' : 'landscape'}>
-          <Image src={author.avatar || '/mountains.svg'} width={640} height={362} priority alt="" />
-        </div>
-      </section>
-      <section id="projects" className="block-section">
-        <div className="section-title">
-          <h2>{projects.title}</h2>
-          {social.github && <a href={social.github + '?tab=repositories'} target="_blank" rel="noreferrer">
-            {zh ? '全部项目' : 'All projects'} <ArrowUpRight size={16} />
-          </a>}
-        </div>
-        <div className="projects">
-          {projects.items.map(item => (
-            <a key={item.title} className="project" href={item.link} target="_blank" rel="noreferrer">
-              {item.image && <Image src={item.image} width={154} height={154} alt="" />}
-              <div className="details">
-                <h3>{item.title}</h3>
-                <p>{item.content}</p>
-                <div className="tags">{item.tags?.map(tag => <span key={tag}>{tag}</span>)}</div>
-              </div>
-              <ArrowUpRight className="outbound" size={19} />
-            </a>
-          ))}
-        </div>
-      </section>
-      {news.length > 0 && <section id="news" className="block-section">
-        <h2>{zh ? '近期动态' : 'Recent news'}</h2>
-        <ol>{news.map(({ date, content }) => (
-          <li key={date + content}>
-            <time dateTime={date}>{new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', {
-              month: 'short', year: 'numeric', timeZone: 'UTC',
-            }).format(new Date(date))}</time>
-            <div><ReactMarkdown>{content}</ReactMarkdown></div>
-          </li>
-        ))}</ol>
-      </section>}
-    </>
+          <div className="paper-list">
+            {props.selected.map(entry => <PaperCard key={entry.id} entry={entry} />)}
+          </div>
+        </section>
+        <section id="manuscripts">
+          <h2>{zh ? '在投论文' : 'Manuscript Under Review'}</h2>
+          <article className="paper">
+            <h3>{review.title}</h3>
+            <p>{review.authors}</p>
+            <p className="venue">{review.venue} · <strong>{review.status}</strong></p>
+          </article>
+        </section>
+        <section id="ongoing">
+          <h2>{zh ? '在研工作' : 'Research in Progress'}</h2>
+          <ul className="ongoing">
+            {ongoing.map(work => (
+              <li key={work.title}>
+                <h3>{work.title}</h3>
+                <p>{work.note}{work.reference && <> · <a href={work.reference}>
+                  {zh ? '原论文' : 'Original paper'} <ArrowUpRight size={14}/></a></>}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section id="patent">
+          <h2>{zh ? '发明专利申请' : 'Patent Application'}</h2>
+          <article className="paper">
+            <h3>{patent.title}</h3>
+            {patent.original && <p lang="zh">{patent.original}</p>}
+            <p>{zh ? '申请人' : 'Applicant'} · {patent.applicant}</p>
+            <p>{zh ? '中国发明专利申请号' : 'Chinese invention patent application'} {patent.number}</p>
+            <p>{patent.date} · <strong>{patent.status}</strong></p>
+          </article>
+        </section>
+        <section id="awards">
+          <h2>{zh ? '荣誉与奖励' : 'Honors & Awards'}</h2>
+          <div className="award">
+            <Award size={30} strokeWidth={1.6} />
+            <div><h3>{award.title}</h3><p>{award.issuer}</p></div>
+            <span>{award.year}</span>
+          </div>
+        </section>
+      </div>
+    </div>
   );
 }

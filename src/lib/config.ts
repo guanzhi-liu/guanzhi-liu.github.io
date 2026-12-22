@@ -12,8 +12,11 @@ export interface SiteConfig {
   };
   author: {
     name: string;
+    name_zh: string;
     title: string;
     institution: string;
+    department: string;
+    interests: string[];
     avatar: string;
   };
   social: {
@@ -27,11 +30,11 @@ export interface SiteConfig {
     linkedin?: string;
     [key: string]: string | string[] | undefined;
   };
-  features: {
+  features?: {
     enable_likes: boolean;
     enable_one_page_mode?: boolean;
   };
-  navigation: Array<{
+  navigation?: Array<{
     title: string;
     type: 'section' | 'page' | 'link';
     target: string;

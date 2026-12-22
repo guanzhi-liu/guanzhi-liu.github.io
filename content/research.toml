@@ -1,0 +1,41 @@
+[robotics]
+title = "Prescribed-Time Coordination of a Quadrotor and Ground Robots"
+stage = "Planned experiments · First half of 2027"
+image = "/air-ground.webp"
+caption = "AI-generated concept illustration"
+alt = "Concept illustration of a quadrotor above two ground robots"
+summary = "Two ground robots will move between inspection stations while a quadrotor follows the team from above. The experiment will test whether all three robots can reach their assigned positions by a specified time."
+details = "A motion capture system will track the three robots. I plan to compare arrival times and formation errors under speed limits and measure how quickly the team recovers after a disturbance."
+tags = ["PX4", "Motion capture", "Air–ground coordination"]
+
+[review]
+title = "Fully Distributed Prescribed-Time Fault-Tolerant Synchronization of a Class of Networks"
+authors = "Guanzhi Liu, Kai Zhang, Bin Zhou"
+venue = "European Journal of Control (EJCON)"
+status = "Under review"
+
+[[ongoing]]
+title = "Prescribed-time dynamic average consensus under communication link failures"
+note = "Planned submission to FASTA 2027"
+
+[[ongoing]]
+title = "Fully distributed adaptive fault-tolerant leader-following consensus of multiagent systems"
+note = "Prescribed-time convergence under actuator faults and disturbances"
+
+[[ongoing]]
+title = "Exact prescribed-time observation under output-dependent incremental conditions"
+note = "Extending Bin Zhou’s observer design in Automatica to a broader class of nonlinear systems"
+reference = "https://doi.org/10.1016/j.automatica.2025.112810"
+
+[patent]
+title = "A Multiobjective Optimization Method for Fluid Catalytic Cracking Performance Indicators under Dynamic Constraints"
+original = "一种催化裂化生产指标的动态约束多目标优化方法"
+applicant = "Northeastern University"
+number = "202411190104.3"
+date = "Published December 20, 2024"
+status = "Under substantive examination"
+
+[award]
+title = "National Scholarship for Undergraduates"
+issuer = "Ministry of Education, China"
+year = "2021–2022"

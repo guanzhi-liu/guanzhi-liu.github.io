@@ -4,7 +4,6 @@ import '@fontsource-variable/newsreader/index.css';
 import './globals.css';
 import { getConfig } from '@/lib/config';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
-import { readPapers } from '@/lib/homepage';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import { Header, Footer } from '@/components/Chrome';
@@ -32,10 +31,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang={config.defaultLocale} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: palette }} /></head>
-      <body>
+      <body id="top">
         <ThemeProvider>
           <LocaleProvider config={config}>
-            <Header name={author.name} papers={readPapers().length > 0} />
+            <Header name={author.name} />
             <main className="wrap">{children}</main>
             <Footer name={author.name} year={new Date().getUTCFullYear()} />
           </LocaleProvider>

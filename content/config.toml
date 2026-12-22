@@ -1,22 +1,27 @@
 [site]
-title = "Guanzhi Liu"
-description = "Personal homepage of Guanzhi Liu. Software for academic publishing, simulation games and research."
+title = "Guanzhi Liu | 刘冠志"
+description = "Guanzhi Liu, master’s student at Harbin Institute of Technology. Research on prescribed-time control, fault-tolerant consensus and multiagent systems."
 favicon = "/favicon.svg"
 
 [author]
 name = "Guanzhi Liu"
-title = ""
-institution = ""
-avatar = ""
+name_zh = "刘冠志"
+title = "Master’s Student"
+institution = "Harbin Institute of Technology"
+department = "Control Science and Engineering"
+avatar = "/guanzhi-liu.jpg"
+interests = [
+  "Prescribed-time control",
+  "Fault-tolerant consensus",
+  "Security of multiagent systems",
+  "Air–ground robot coordination",
+]
 
 [social]
 github = "https://github.com/Jacksonzhizi"
+orcid = "https://orcid.org/0009-0008-8402-6860"
 email = ""
 google_scholar = ""
-orcid = ""
-
-[features]
-enable_likes = false
 
 [i18n]
 enabled = true
