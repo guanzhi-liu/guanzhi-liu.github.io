@@ -1,0 +1,31 @@
+[site]
+title = "Guanzhi Liu"
+description = "Personal homepage of Guanzhi Liu. Software for academic publishing, simulation games and research."
+favicon = "/favicon.svg"
+
+[author]
+name = "Guanzhi Liu"
+title = ""
+institution = ""
+avatar = ""
+
+[social]
+github = "https://github.com/Jacksonzhizi"
+email = ""
+google_scholar = ""
+orcid = ""
+
+[features]
+enable_likes = false
+
+[i18n]
+enabled = true
+locales = ["en", "zh"]
+default_locale = "en"
+mode = "auto"
+persist = true
+switcher = true
+
+[i18n.labels]
+zh = "中文"
+en = "English"

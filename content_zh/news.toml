@@ -1,0 +1,11 @@
+[[news]]
+date = "2026-12"
+content = "基于 [PRISM](https://github.com/xyjoey/PRISM) 搭建的中英文个人主页上线。"
+
+[[news]]
+date = "2026-07"
+content = "发布回合制模拟游戏[《置身事内》](https://github.com/Jacksonzhizi/zhishen-shinei)测试版。"
+
+[[news]]
+date = "2026-06"
+content = "在 GitHub 上开源 [IEEE 投稿状态监测工具](https://github.com/Jacksonzhizi/ieee-submission-status-monitor)。"

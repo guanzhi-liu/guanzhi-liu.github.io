@@ -1,0 +1,16 @@
+type = "card"
+title = "精选项目"
+
+[[items]]
+title = "IEEE 投稿状态监测"
+content = "记录 ScholarOne 上的审稿进度，稿件状态变化时自动发送邮件提醒。"
+link = "https://github.com/Jacksonzhizi/ieee-submission-status-monitor"
+image = "/manuscript.svg"
+tags = ["TypeScript", "Next.js"]
+
+[[items]]
+title = "置身事内 · 县域治理模拟器"
+content = "一款回合制模拟游戏。在三年任期里分配预算、建设小镇，处理突发事件。"
+link = "https://github.com/Jacksonzhizi/zhishen-shinei"
+image = "/town.svg"
+tags = ["React", "TypeScript"]
