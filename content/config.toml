@@ -20,14 +20,16 @@ interests = [
 [social]
 github = "https://github.com/Jacksonzhizi"
 orcid = "https://orcid.org/0009-0008-8402-6860"
-email = ""
+academic_email = "25S104091@stu.hit.edu.cn"
+email = "liuguanzhihit@163.com"
 google_scholar = ""
 
 [i18n]
 enabled = true
 locales = ["en", "zh"]
 default_locale = "en"
-mode = "auto"
+mode = "fixed"
+fixed_locale = "en"
 persist = true
 switcher = true
 

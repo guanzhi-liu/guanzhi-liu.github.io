@@ -4,7 +4,8 @@ import { create } from 'zustand';
 import { matchLocale } from '@/lib/i18n/config';
 import type { I18nRuntimeConfig } from '@/types/i18n';
 
-const LOCALE_STORAGE_KEY = 'locale-storage';
+// The old key also stored automatic browser detection. Only remember explicit choices.
+const LOCALE_STORAGE_KEY = 'guanzhi-language';
 
 interface LocaleStore {
   locale: string;
@@ -90,9 +91,7 @@ export const useLocaleStore = create<LocaleStore>()((set, get) => ({
       persistSelection: config.persist,
     });
 
-    if (config.persist) {
-      writePersistedLocale(initialLocale);
-    } else {
+    if (!config.persist) {
       clearPersistedLocale();
     }
 

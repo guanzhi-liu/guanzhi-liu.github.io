@@ -20,6 +20,7 @@ export interface SiteConfig {
     avatar: string;
   };
   social: {
+    academic_email?: string;
     email?: string;
     location?: string;
     location_url?: string;

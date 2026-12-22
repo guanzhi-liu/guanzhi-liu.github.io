@@ -11,15 +11,18 @@ const items = [
   ['about', 'About', '关于我'],
   ['research', 'Research', '研究项目'],
   ['publications', 'Publications', '论文'],
+  ['cv', 'CV', '简历'],
   ['patent', 'Patent', '专利'],
   ['awards', 'Awards', '荣誉'],
 ];
+const pages = new Set(['publications', 'cv', 'awards']);
 
 export function Header({ name }: { name: string }) {
   const { locale, setLocale } = useLocaleStore();
   const { theme, setTheme } = useThemeStore();
   const [open, setOpen] = useState(false);
-  const home = usePathname() === '/';
+  const page = usePathname().split('/')[1];
+  const home = !page;
   const [section, setSection] = useState('about');
   const zh = locale === 'zh';
   const close = () => setOpen(false);
@@ -48,8 +51,8 @@ export function Header({ name }: { name: string }) {
         <Link className="brand" href="/#about" onClick={close}>{name}</Link>
         <nav id="menu" className={open ? 'expanded' : ''} aria-label={zh ? '主导航' : 'Main navigation'}>
           {items.map(([id, en, cn]) => (
-            <a key={id} href={id === 'publications' ? '/publications/' : '/#' + id}
-              onClick={close} aria-current={(home ? section === id : id === 'publications') ? 'location' : undefined}>
+            <a key={id} href={pages.has(id) ? '/' + id + '/' : '/#' + id}
+              onClick={close} aria-current={home ? (section === id ? 'location' : undefined) : (page === id ? 'page' : undefined)}>
               {zh ? cn : en}
             </a>
           ))}

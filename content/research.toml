@@ -34,8 +34,3 @@ applicant = "Northeastern University"
 number = "202411190104.3"
 date = "Published December 20, 2024"
 status = "Under substantive examination"
-
-[award]
-title = "National Scholarship for Undergraduates"
-issuer = "Ministry of Education, China"
-year = "2021–2022"

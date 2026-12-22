@@ -5,6 +5,21 @@ import { parseBibTeX } from './bibtexParser';
 
 export const readPapers = cache(() => parseBibTeX(getBibtexContent('publications.bib')));
 
+export interface Honor {
+  title: string;
+  title_zh: string;
+  source: string;
+  source_zh: string;
+  year?: string;
+  featured?: boolean;
+}
+
+export const readAwards = cache(() => {
+  const data = getTomlContent<{ awards: Honor[] }>('awards.toml');
+  if (!data?.awards.length) throw new Error('Check awards.toml');
+  return structuredClone(data.awards);
+});
+
 interface Research {
   robotics: {
     title: string; stage: string; image: string; caption: string; alt: string;
@@ -16,7 +31,6 @@ interface Research {
     title: string; original?: string; applicant: string; number: string;
     date: string; status: string;
   };
-  award: { title: string; issuer: string; year: string };
 }
 
 export function readHome(locale: string) {

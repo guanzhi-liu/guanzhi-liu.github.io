@@ -3,11 +3,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
-import { ArrowRight, ArrowUpRight, Award, BookOpen, ChevronDown, Github, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, Github } from 'lucide-react';
 import { useLocaleStore } from '@/lib/stores/localeStore';
-import type { HomeData } from '@/lib/homepage';
+import type { HomeData, Honor } from '@/lib/homepage';
 import type { Publication } from '@/types/publication';
 import { PaperCard } from './publications/PaperCard';
+import AwardList from './AwardList';
+import EmailLinks from './EmailLinks';
 
 function Profile({ data, zh }: { data: HomeData; zh: boolean }) {
   const { author, social } = data;
@@ -19,8 +21,8 @@ function Profile({ data, zh }: { data: HomeData; zh: boolean }) {
       <p className="profile-role">{author.title}</p>
       <p>{author.department}</p>
       <p>{author.institution}</p>
+      <EmailLinks social={social} />
       <div className="contact">
-        {social.email && <a href={'mailto:' + social.email} aria-label="Email"><Mail size={19}/></a>}
         {social.github && <a href={social.github} aria-label="GitHub" title="GitHub"><Github size={19}/></a>}
         {social.orcid && <a href={social.orcid} aria-label="ORCID" title="ORCID"><span className="orcid">iD</span></a>}
         {social.google_scholar && <a href={social.google_scholar} aria-label="Google Scholar"><BookOpen size={19}/></a>}
@@ -57,10 +59,10 @@ function Robotics({ project, zh }: { project: HomeData['robotics']; zh: boolean 
   );
 }
 
-export default function Home(props: { en: HomeData; zh: HomeData; selected: Publication[] }) {
+export default function Home(props: { en: HomeData; zh: HomeData; selected: Publication[]; awards: Honor[] }) {
   const zh = useLocaleStore(s => s.locale === 'zh');
   const data = zh ? props.zh : props.en;
-  const { bio, robotics, review, ongoing, patent, award } = data;
+  const { bio, robotics, review, ongoing, patent } = data;
   return (
     <div className="columns" id="about">
       <Profile data={data} zh={zh} />
@@ -110,12 +112,11 @@ export default function Home(props: { en: HomeData; zh: HomeData; selected: Publ
           </article>
         </section>
         <section id="awards">
-          <h2>{zh ? '荣誉与奖励' : 'Honors & Awards'}</h2>
-          <div className="award">
-            <Award size={30} strokeWidth={1.6} />
-            <div><h3>{award.title}</h3><p>{award.issuer}</p></div>
-            <span>{award.year}</span>
+          <div className="title-line">
+            <h2>{zh ? '荣誉与奖励' : 'Honors & Awards'}</h2>
+            <Link href="/awards/">{zh ? '全部荣誉' : 'View all'} <ArrowRight size={15} /></Link>
           </div>
+          <AwardList awards={props.awards} zh={zh} />
         </section>
       </div>
     </div>

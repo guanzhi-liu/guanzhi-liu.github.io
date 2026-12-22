@@ -1,0 +1,76 @@
+# Keep both translations together. Featured entries also appear on the homepage.
+[[awards]]
+title = "National Scholarship for Undergraduates"
+title_zh = "本科生国家奖学金"
+source = "Ministry of Education, China"
+source_zh = "中华人民共和国教育部"
+year = "2021–2022"
+featured = true
+
+[[awards]]
+title = "Honorable Mention"
+title_zh = "荣誉提名（H 奖）"
+source = "Interdisciplinary Contest in Modeling (ICM) · COMAP"
+source_zh = "国际大学生数学建模竞赛（ICM）· 美国数学及其应用联合会"
+year = "2024"
+featured = true
+
+[[awards]]
+title = "National Third Prize"
+title_zh = "国家三等奖"
+source = "National Innovation Experience Competition for College Students"
+source_zh = "全国大学生创新体验竞赛"
+year = "2024"
+featured = true
+
+[[awards]]
+title = "Third Prize, Liaoning Division"
+title_zh = "辽宁赛区本科组三等奖"
+source = "China Undergraduate Mathematical Contest in Modeling (CUMCM)"
+source_zh = "全国大学生数学建模竞赛"
+year = "2023"
+
+[[awards]]
+title = "Second Prize, Liaoning Province"
+title_zh = "辽宁省二等奖"
+source = "14th Chinese Mathematics Competitions for College Students · Non-Mathematics Majors"
+source_zh = "第十四届全国大学生数学竞赛（非数学类）"
+year = "2022"
+
+[[awards]]
+title = "Outstanding Student Leader"
+title_zh = "优秀学生干部"
+source = "Northeastern University"
+source_zh = "东北大学"
+year = "2022–2023"
+
+[[awards]]
+title = "Outstanding Student"
+title_zh = "优秀学生"
+source = "Northeastern University"
+source_zh = "东北大学"
+year = "2021–2022"
+
+[[awards]]
+title = "First-Class Scholarship"
+title_zh = "一等奖学金"
+source = "Northeastern University"
+source_zh = "东北大学"
+
+[[awards]]
+title = "Second-Class Scholarship"
+title_zh = "二等奖学金"
+source = "Northeastern University"
+source_zh = "东北大学"
+
+[[awards]]
+title = "Outstanding Volunteer"
+title_zh = "优秀志愿者"
+source = "Northeastern University"
+source_zh = "东北大学"
+
+[[awards]]
+title = "Outstanding Contribution to Community Service"
+title_zh = "社区实践优秀个人"
+source = "Northeastern University"
+source_zh = "东北大学"
